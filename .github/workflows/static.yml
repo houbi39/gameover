@@ -2,7 +2,11 @@
 name: Deploy static content to Pages
 
 on:
-  # Runs on pushes targeting the default branch
+  # Validate proposed changes before they are merged into the default branch
+  pull_request:
+    branches: ["main"]
+
+  # Deploy only after changes reach the default branch
   push:
     branches: ["main"]
 
@@ -41,7 +45,7 @@ jobs:
         with:
           node-version: '24'
       - name: Run exploit-chain regression tests
-        run: node --test tests/test_exploit_chain_regressions.mjs
+        run: node --test tests/*.mjs
       - name: Regenerate and validate AppCache manifests
         run: |
           python scripts/update_appcache_manifests.py

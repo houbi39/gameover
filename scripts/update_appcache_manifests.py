@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Keep legacy PS4 AppCache manifests valid and versioned from their contents."""
+"""Keep active PS4 AppCache manifests valid and versioned from their contents."""
 
 from __future__ import annotations
 
