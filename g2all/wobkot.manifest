@@ -1,19 +1,18 @@
-CACHE MANIFEST
-# GAMEOVER-CACHE-VERSION: 1509436bd48267119469ec4623b99b7057d9ebfe5ff17106d6a53751e814148e
-# GAMEOVER-WOBKOT-SOURCE: ab2f3b00f8a551fb36e93dd55abc7537f86ac240
+CACHE MANIFEST 
 
 CACHE:
-../img.jpg
 ../style.css
+../img.jpg
+../waves.svg
 goldhen_2.4b18.14.bin
 index.html
-wobkot/kernel.js
-wobkot/main.js
-wobkot/misc.js
-wobkot/userland.js
-wobkot/worker.js
-wobkot/ps4/afterglow.js
-wobkot/ps4/impl.js
+wobkot\kernel.js
+wobkot\main.js
+wobkot\misc.js
+wobkot\userland.js
+wobkot\worker.js
+wobkot\ps4\afterglow.js
+wobkot\ps4\impl.js
 
 NETWORK:
 *

@@ -1,12 +1,12 @@
-CACHE MANIFEST
-# GAMEOVER-CACHE-VERSION: d194be5fd69d67460209c28c8cb703480b955ee4c61ce740140d81a6dd11c901
+CACHE MANIFEST 
 
-CACHE:
-../img.jpg
+CACHE: 
 ../style.css
+../img.jpg
+../waves.svg
 goldhen_2.4b18.14.bin
 index.html
-505/exploit.js
+505\exploit.js
 
-NETWORK:
-*
+NETWORK: 
+* 
