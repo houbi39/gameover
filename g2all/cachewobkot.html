@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="wobkot.manifest">
+<head>
+<meta charset="UTF-8">
+<title>Game Over - WOBKOT Offline Cache</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<script>
+history.replaceState(null,null,'wobkot-host.html');
+function DLProgress(e) {
+  var p = e.total ? Math.round(e.loaded / e.total * 100) : 0;
+  window.msgs.innerHTML = "جارٍ تثبيت التخزين المؤقت: " + p + "%";
+}
+function DisplayCacheProgress() {
+  window.msgs.innerHTML = "تم تثبيت التخزين المؤقت بنجاح ✔";
+  setTimeout(function () { window.msgs.innerHTML = "أغلق المتصفح ثم افتحه مجدداً..."; }, 1500);
+}
+window.applicationCache.addEventListener("progress", DLProgress, false);
+window.applicationCache.oncached = DisplayCacheProgress;
+window.applicationCache.onupdateready = DisplayCacheProgress;
+window.applicationCache.onerror = function () {
+  window.msgs.innerHTML = "تعذر تثبيت التخزين المؤقت. تحقق من الاتصال ثم أعد المحاولة.";
+};
+</script>
+<h1>Game Over - WOBKOT</h1>
+<hr>
+<br>
+<h1 id="msgs" style="font-size:30px;margin-top:77px;margin-bottom:455px;">جارٍ تثبيت التخزين المؤقت...</h1>
+<h1 style="margin-top:43px;">Game Over</h1>
+</body>
+</html>

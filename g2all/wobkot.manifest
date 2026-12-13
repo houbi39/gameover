@@ -1,0 +1,18 @@
+CACHE MANIFEST
+# GAMEOVER-WOBKOT-SOURCE: ab2f3b00f8a551fb36e93dd55abc7537f86ac240
+
+CACHE:
+../img.jpg
+../style.css
+goldhen_2.4b18.14.bin
+wobkot-host.html
+wobkot/kernel.js
+wobkot/main.js
+wobkot/misc.js
+wobkot/userland.js
+wobkot/worker.js
+wobkot/ps4/afterglow.js
+wobkot/ps4/impl.js
+
+NETWORK:
+*
