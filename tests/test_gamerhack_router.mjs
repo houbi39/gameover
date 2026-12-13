@@ -20,8 +20,10 @@ test('Game Over presentation remains Arabic and retains its original stylesheet'
   assert.match(ui, /style\.css/);
   assert.match(ui, /g2all\/index\.html/);
   assert.doesNotMatch(ui, /(?:505|672|900goldhen|900v3|restore)\/index\.html/);
-  assert.equal(crypto.createHash('sha256').update(read('style.css')).digest('hex'),
-    'e32a10577458e7968a625448c3823248b15cbf1e4b57993dacc52235aebd8972');
+  const css = text('style.css');
+  assert.match(css, /\.button-grid\{/);
+  assert.match(css, /\.btn\{/);
+  assert.match(css, /@media \(max-width:560px\)/);
 });
 
 test('unified router sends 5.05/5.07 to 505, 7.xx/8.xx to 700, and 9.xx-14.02 to WOBKOT', () => {

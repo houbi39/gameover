@@ -139,7 +139,7 @@ body:before{display:none}
   outline:none;
   box-shadow:inset -4px 0 0 #2f8bff,0 8px 24px rgba(0,0,0,.25);
   -webkit-tap-highlight-color:transparent;
-  transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease;
 }
 .btn:after{
   content:"\203A";
@@ -149,16 +149,14 @@ body:before{display:none}
   font-size:30px;
   line-height:34px;
   color:rgba(255,255,255,.45);
-  transition:transform .2s ease,color .2s ease;
+  transition:color .2s ease;
 }
 .btn:hover,.btn:focus{
-  transform:translateY(-3px);
   background:rgba(47,139,255,.18);
   border-color:rgba(120,190,255,.55);
   box-shadow:inset -4px 0 0 #6bb6ff,0 16px 36px rgba(0,100,255,.28);
 }
-.btn:hover:after,.btn:focus:after{color:#fff;-webkit-transform:translateX(-4px);transform:translateX(-4px)}
-.btn:active{-webkit-transform:scale(.98);transform:scale(.98)}
+.btn:hover:after,.btn:focus:after{color:#fff}
 
 /* Featured: Multi FW (full width, gold) */
 .button-grid > .btn-multi{
