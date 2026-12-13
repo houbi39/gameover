@@ -1,13 +1,11 @@
 CACHE MANIFEST
-# GAMEOVER-CACHE-VERSION: 8da18f48d09949bfc1258ab0a3dd65415ffc44c9abffc914a624b73bdd722dae
-# GoldHEN payload refresh 2026-11-13 SHA256 e4157533ef7a7e220c5febf59d7e6e3eb2c70f97009f1fa6d4e7bec42b4cbddc
 
-CACHE: 
+CACHE:
 ../img.jpg
 ../style.css
-goldhen.bin
+goldhen_2.4b18.14.bin
 index.html
-505\exploit.js
+505/exploit.js
 
-NETWORK: 
-* 
+NETWORK:
+*

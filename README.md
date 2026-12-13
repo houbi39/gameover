@@ -1,9 +1,15 @@
-# PS4 Exploit Host
-Firmwares: `5.05` `6.72` `7.XX` `8.XX` `9.XX` `10.XX` `11.XX` `12.XX` `13.XX` `14.00` `14.02`
+# Game Over — PS4 Exploit Host
 
-## Steps:
+مضيف Game Over بواجهة عربية مخصصة، مع مسارات الاستغلال المحدثة من مستودع GamerHack.
 
-- In the console browser go to: https://houbi39.github.io/gameover/
-- Select the firmware of your console.
-- Allow the offline cache installation/update to finish. When the page confirms success, close and reopen the PS4 browser.
-- Then go back to Access Browser and Enjoy.
+## إصدارات النظام المدعومة
+
+- PS4 5.05 و5.07: مسار GamerHack 505.
+- PS4 7.00 إلى 8.52: مسار GamerHack 700.
+- PS4 9.00 إلى 14.02: مسار WOBKOT مع GoldHEN v2.4b18.14.
+
+## الاستخدام
+
+افتح الموقع من متصفح PS4، واختر «مضيف GoldHEN الموحد»، وانتظر اكتمال تثبيت التخزين المؤقت، ثم أغلق المتصفح وافتحه مجدداً.
+
+المصدر: https://github.com/GamerHack/GamerHack.github.io

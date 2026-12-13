@@ -5,7 +5,7 @@ CACHE:
 ../img.jpg
 ../style.css
 goldhen_2.4b18.14.bin
-wobkot-host.html
+index.html
 wobkot/kernel.js
 wobkot/main.js
 wobkot/misc.js

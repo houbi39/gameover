@@ -1712,7 +1712,7 @@ export async function kexploit() {
   }
 
   if (localStorage.ExploitLoaded === "yes" && sessionStorage.ExploitLoaded != "yes") {
-    msgs.innerHTML = "GoldHEN يعمل بالفعل";
+    msgs.innerHTML = "GoldHEN is Already Loaded ...";
     return new Promise(() => {});
   }
 
@@ -1876,15 +1876,15 @@ function runPayload(path) {
 }
 
 function hostFail() {
-    msgs.innerHTML = "تعذّر التحميل. أعد تشغيل الجهاز ثم حاول مجدداً.";
+    msgs.innerHTML = "Failed to Load! Restart Your Console ...";
     msgs.style.color = "yellow";
 }
 
 kexploit().then(() => {
     setTimeout(() => {
         try {
-            runPayload("./goldhen.bin");
-            msgs.innerHTML = "تم تحميل GoldHEN بنجاح";
+            runPayload("./goldhen_2.4b18.14.bin");
+            msgs.innerHTML = "GoldHEN v2.4b18.14 Loaded ...";
         } catch (e) {
             hostFail();
         }
