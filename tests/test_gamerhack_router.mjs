@@ -121,3 +121,39 @@ test('superseded local exploit directories and entry points are removed', () => 
     assert.equal(fs.existsSync(path.join(root, name)), false, `${name} should be retired`);
   }
 });
+
+test('original Arabic host-page presentation is preserved outside the routing script', () => {
+  const router = text('g2all/index.html');
+  assert.match(router, /lang="ar" dir="rtl"/);
+  assert.match(router, /style\.css/);
+  assert.match(router, /مضيف GoldHEN لإصدارات PS4 من 5\.05 إلى 14\.02 هوبي/);
+  const body = router.slice(router.indexOf('</script>') + 9);
+  assert.equal(crypto.createHash('sha256').update(body).digest('hex'),
+    '1a5d6aef4a186bf0f12b976c59c27fbbb1c2fb6c785138c3d51e95c570c9e1be');
+});
+
+test('exploit payload chains resolve to the one current GoldHEN binary', () => {
+  const five = text('g2all/505/exploit.js');
+  const seven = text('g2all/700/lapse.js');
+  const psfree = text('g2all/700/psfree.js');
+  const wobkot = text('g2all/wobkot/main.js');
+  const wobkotImpl = text('g2all/wobkot/ps4/impl.js');
+  assert.match(five, /PLfile = "goldhen_2\.4b18\.14\.bin"/);
+  assert.match(five, /req1\.open\('GET', PLfile\)/);
+  assert.match(psfree, /import\("\.\/lapse\.js"\)/);
+  assert.match(seven, /runPayload\("\.\/goldhen_2\.4b18\.14\.bin"\)/);
+  assert.match(wobkot, /load_script\('wobkot\/ps4\/impl\.js'\)/);
+  assert.match(wobkot, /load_script\('wobkot\/userland\.js'\)/);
+  assert.match(wobkot, /load_script\('wobkot\/kernel\.js'\)/);
+  assert.match(wobkotImpl, /load_file\('goldhen_2\.4b18\.14\.bin'\)/);
+});
+
+test('offline cache pages reference the correct per-engine manifests', () => {
+  for (const [page, manifest] of [
+    ['g2all/cache505.html', '505.manifest'],
+    ['g2all/cache700.html', '700.manifest'],
+    ['g2all/cachewobkot.html', 'wobkot.manifest'],
+  ]) {
+    assert.match(text(page), new RegExp('manifest="' + manifest.replace('.', '\\.') + '"'));
+  }
+});

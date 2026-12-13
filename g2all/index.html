@@ -2,8 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Game Over — مضيف GoldHEN الموحد</title>
+<title>مضيف GoldHEN لإصدارات PS4 من 5.05 إلى 14.02 هوبي</title>
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -15,49 +14,61 @@ var fwVersion = isPS4 ? match[1] : "Unknown";
 var fwNum = parseFloat(fwVersion);
 
 function onScriptError() {
-    msgs.innerHTML = "تعذر تحميل ملفات الاستغلال. امسح بيانات التخزين المؤقت ثم أعد تثبيته.";
+    msgs.innerHTML = "لم يتم العثور على الملفات. امسح بيانات المتصفح ثم أعد تثبيت التخزين المؤقت.";
 }
 
 if (!isPS4) {
-    document.addEventListener("DOMContentLoaded", function () {
-        msgs.innerHTML = "هذه الصفحة مخصصة لأجهزة PS4.";
+    document.addEventListener("DOMContentLoaded", () => {
+        msgs.innerHTML = "هذه الصفحة مخصصة لأجهزة PS4 بإصدارات النظام من 5.05 ومن 7.00 إلى 14.02";
     });
-} else if (window.applicationCache.status == '0') {
-    if (fwNum == 5.05 || fwNum == 5.07) {
-        window.location.replace("cache505.html");
-    } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-        window.location.replace("cache700.html");
-    } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-        window.location.replace("cachewobkot.html");
-    } else {
-        document.addEventListener("DOMContentLoaded", function () {
-            msgs.innerHTML = 'إصدار النظام غير مدعوم: <span style="color:red;">' + fwVersion + '</span>';
-        });
-    }
 } else {
-    var script = document.createElement('script');
-    if (fwNum == 5.05 || fwNum == 5.07) {
-        script.src = "505/exploit.js";
-    } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-        script.type = "module";
-        script.src = "700/alert.js";
-    } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-        script.src = "wobkot/main.js";
+    if (window.applicationCache.status == '0') {
+        if (fwNum == 5.05 || fwNum == 5.07) {
+            window.location.replace("cache505.html");
+        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            window.location.replace("cache700.html");
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            window.location.replace("cachewobkot.html");
+        } else {
+            document.addEventListener("DOMContentLoaded", () => {
+                msgs.innerHTML = 'إصدار النظام غير مدعوم: <span style="color: red;">' + fwVersion + '</span>';
+            });
+        }
     } else {
-        document.addEventListener("DOMContentLoaded", function () {
-            msgs.innerHTML = 'إصدار النظام غير مدعوم: <span style="color:red;">' + fwVersion + '</span>';
-        });
-    }
-    if (script.src) {
-        script.onerror = onScriptError;
-        document.head.appendChild(script);
+        if (fwNum == 5.05 || fwNum == 5.07) {
+            var script = document.createElement('script');
+            script.src = "505/exploit.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 7.00 && fwNum <= 8.52) {
+            var script = document.createElement('script');
+            script.type = 'module';
+            script.src = "700/alert.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else if (fwNum >= 9.00 && fwNum <= 14.02) {
+            var script = document.createElement('script');
+            script.src = "wobkot/main.js";
+            script.onerror = onScriptError;
+            document.head.appendChild(script);
+        }
+        else {
+            document.addEventListener("DOMContentLoaded", () => {
+                msgs.innerHTML = 'إصدار النظام غير مدعوم: <span style="color: red;">' + fwVersion + '</span>';
+            });
+        }
     }
 }
 </script>
-<h1>مضيف Game Over لإصدارات PS4 المدعومة</h1>
+<h1>مضيف GoldHEN لإصدارات PS4 من 5.05 إلى 14.02 هوبي</h1>
 <hr>
 <br>
-<h1 id="msgs" style="font-size:30px;margin-top:77px;margin-bottom:455px;">جارٍ تحميل GoldHEN v2.4b18.14... يرجى الانتظار</h1>
-<h1 style="margin-top:43px;">Game Over — شكراً لمطوري مجتمع PS4</h1>
+<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">جارٍ تحميل GoldHEN... يرجى الانتظار</h1>
+<h1 style="margin-top: 43px;">شكر خاص لـ:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc</h1>
+<!-- Cloudflare Web Analytics -->
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3ca0b90d6a7c4ad286b6753689228814"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>
