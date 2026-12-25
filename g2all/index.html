@@ -52,6 +52,11 @@ if (!isPS4) {
             var script = document.createElement('script');
             script.src = "wobkot/main.js";
             script.onerror = onScriptError;
+            script.onload = function () {
+                setTimeout(function () {
+                    main();
+                }, 100);
+            };
             document.head.appendChild(script);
         }
         else {
@@ -65,7 +70,7 @@ if (!isPS4) {
 <h1>مضيف GoldHEN لإصدارات PS4 من 5.05 إلى 14.02 هوبي</h1>
 <hr>
 <br>
-<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">جارٍ تحميل GoldHEN... يرجى الانتظار</h1>
+<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">جارٍ تحميل GoldHEN v2.4b19.3... يرجى الانتظار</h1>
 <h1 style="margin-top: 43px;">شكر خاص لـ:<a href="https://twitter.com/_AlAzif" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@_AlAzif</a>ChendoChap<a href="https://x.com/Kameleonre_" style="color: #f31414;margin-left: 10px;margin-right: 10px;">@Kameleonre_</a>SiSTR0 Abc</h1>
 <!-- Cloudflare Web Analytics -->
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3ca0b90d6a7c4ad286b6753689228814"}'></script>
